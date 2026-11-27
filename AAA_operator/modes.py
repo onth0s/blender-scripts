@@ -7,6 +7,7 @@ from AAA_utils import MHE, MHS, MHV, OBJ
 class AAA_OT_mode_set(Operator):
     bl_idname = "aaa.mode_set"
     bl_label = "Set Mode"
+    bl_options = {"REGISTER", "UNDO"}
 
     mode: StringProperty()  # type: ignore
 
