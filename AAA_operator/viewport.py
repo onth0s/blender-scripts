@@ -157,11 +157,10 @@ class AAA_OT_roll_viewport(Operator):
         self.view3d_center = mouseloc - direction * self.margin
 
         # DEBUG: draw the pivot as a crosshair in the viewport
-        self._region_x = context.region.x
-        self._region_y = context.region.y
         self._draw_handler = bpy.types.SpaceView3D.draw_handler_add(
             self._draw_pivot, (self,), "WINDOW", "POST_PIXEL"
         )
+        context.area.tag_redraw()
 
         # angle from the pivot to the mouse position at invocation (radians).
         # this is the baseline angle; subsequent mouse movement is compared against it.
@@ -214,9 +213,9 @@ class AAA_OT_roll_viewport(Operator):
     def _draw_pivot(op):
         """DEBUG: draw a red crosshair at the rotation pivot position."""
         shader = gpu.shader.from_builtin("UNIFORM_COLOR")
-        # convert region-relative pivot coords to window coords for POST_PIXEL
-        cx = op._region_x + op.view3d_center.x
-        cy = op._region_y + op.view3d_center.y
+        # POST_PIXEL on the WINDOW region already uses region-relative coordinates
+        cx = op.view3d_center.x
+        cy = op.view3d_center.y
         size = 10
 
         coords = [
@@ -244,6 +243,7 @@ class AAA_OT_roll_viewport(Operator):
             if self._draw_handler:
                 bpy.types.SpaceView3D.draw_handler_remove(self._draw_handler, "WINDOW")
                 self._draw_handler = None
+                context.area.tag_redraw()
             return {"FINISHED"}
         elif event.type in {"RIGHTMOUSE", "ESC"}:
             if self.rotate_camera:
@@ -259,6 +259,7 @@ class AAA_OT_roll_viewport(Operator):
             if self._draw_handler:
                 bpy.types.SpaceView3D.draw_handler_remove(self._draw_handler, "WINDOW")
                 self._draw_handler = None
+                context.area.tag_redraw()
             return {"CANCELLED"}
 
         return {"RUNNING_MODAL"}
