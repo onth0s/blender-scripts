@@ -139,6 +139,8 @@ class VIEW3D_MT_MODIFIERS(Menu):
 
         LYT.operator("object.modifier_add", text="V - Solidify").type = "SOLIDIFY"
 
+        LYT.operator("object.modifier_add", text="G - Shrinkwrap").type = "SHRINKWRAP"
+
 
 class VIEW3D_MT_APPLY_CLEAR(Menu):
     bl_label = "Apply or Clear"
