@@ -156,13 +156,12 @@ class AAA_OT_roll_viewport(Operator):
             direction = Vector((0, 0))  # type: ignore
         self.view3d_center = mouseloc - direction * self.margin
 
-        # Optional debug crosshair in viewport when enabled
-        if getattr(context.scene, "debug_roll_pivot", False):
-            self._region_x = context.region.x
-            self._region_y = context.region.y
-            self._draw_handler = bpy.types.SpaceView3D.draw_handler_add(
-                self._draw_pivot, (self,), "WINDOW", "POST_PIXEL"
-            )
+        # DEBUG: draw the pivot as a crosshair in the viewport
+        self._region_x = context.region.x
+        self._region_y = context.region.y
+        self._draw_handler = bpy.types.SpaceView3D.draw_handler_add(
+            self._draw_pivot, (self,), "WINDOW", "POST_PIXEL"
+        )
 
         # angle from the pivot to the mouse position at invocation (radians).
         # this is the baseline angle; subsequent mouse movement is compared against it.
